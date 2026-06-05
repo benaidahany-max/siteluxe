@@ -1,3 +1,4 @@
+
 🚗 LUXE AUTO — Site Web de Vente de Véhicules Premium
 
 Projet web réalisé dans le cadre d'un projet scolaire. Site de vente en ligne de voitures de prestige : BMW, Audi, Volkswagen et Skoda.
@@ -31,5 +32,17 @@ Visualiser les véhicules sélectionnés Retirer un véhicule de la sélection A
 ✨ Fonctionnalités principales
 
 ✅ Navigation multi-pages ✅ Catalogue de voitures avec filtres par marque ✅ Barre de recherche dynamique ✅ Ajout au panier par glisser-déposer (drag & drop) ✅ Compteur de panier en temps réel ✅ Formulaire d'inscription et de connexion ✅ Affichage/masquage du mot de passe ✅ Page panier avec paiement simulé ✅ Vidéo d'ambiance en page d'accueil ✅ Design responsive (adapté mobile et desktop)
+
+🛠️ Backend & Base de Données — Luxe Auto Ce qui a été mis en place En plus du site statique, un backend complet a été développé pour connecter le site à une base de données MySQL.
+
+🗄️ Base de données (MySQL) La base de données luxe_auto contient 7 tables : Tables ( utilisateurs: Stocke les comptes (mot de passe hashé BCrypt) / Marques: Les 4 marques : BMW, Audi, Volkswagen, Skoda/ Voitures: Tout le catalogue avec prix, carburant, etc /.paniers: Un panier actif par utilisateur/ Panier_voituresLes: voitures ajoutées au panier/ commandes: Les achats confirmés/ Commande_voitures: Détail des voitures par commande.)
+
+⚙️ Backend PHP Tout le backend est regroupé dans un seul fichier php/api.php qui gère toutes les actions
+
+🔐 Sécurité Les mots de passe sont hashés avec BCrypt avant d'être enregistrés en base de données La vérification se fait avec password_verify() — le mot de passe original n'est jamais stocké Les sessions PHP sont utilisées pour maintenir la connexion Les données sont validées côté client (JS) ET côté serveur (PHP)
+
+🔄 Fonctionnement Utilisateur remplit le formulaire ↓ JavaScript envoie les données à api.php ↓ PHP vérifie, traite et répond en JSON ↓ JavaScript affiche le résultat à l'utilisateur
+
+En cas d'absence de serveur, le site fonctionne en fallback localStorage (comme avant).
 
 👤 Auteurs Benaida hany , Islam tadjer , Merabet manar
